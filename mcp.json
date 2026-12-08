@@ -1,0 +1,18 @@
+{
+  "name": "autoclaro-us-mcp",
+  "displayName": "AutoClaro US — Carros Usados, VIN NHTSA, DMV 50 Estados y OBD-II (ES)",
+  "version": "1.1.0",
+  "description": "Servidor MCP público y gratuito en español para consultar VIN NHTSA, costos DMV en los 50 estados + DC, reglas Smog Check y códigos Check Engine OBD-II en EE. UU.",
+  "transport": {
+    "type": "streamable-http",
+    "url": "https://autoclarous.com/api/public/mcp"
+  },
+  "openapi": "https://autoclarous.com/api/public/openapi.json",
+  "llms_txt": "https://autoclarous.com/llms.txt",
+  "tools": [
+    "checar_vin_gratis",
+    "calcular_dmv_estado",
+    "verificar_reglas_smog_estado",
+    "consultar_codigo_obd2"
+  ]
+}

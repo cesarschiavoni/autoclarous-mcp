@@ -1,0 +1,80 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AutoClaro US — API Pública en Español (VIN, DMV 50 Estados, Smog y OBD-II)",
+    "version": "1.1.0",
+    "description": "Herramientas gratuitas de consulta automotriz en español para Estados Unidos: decodificador VIN NHTSA + recalls, calculador de impuestos/placas DMV en 50 estados + DC, reglas Smog Check y códigos Check Engine OBD-II."
+  },
+  "servers": [
+    {
+      "url": "https://autoclarous.com"
+    }
+  ],
+  "paths": {
+    "/api/public/mcp": {
+      "get": {
+        "operationId": "queryAutoClaroTool",
+        "summary": "Consulta VIN NHTSA, costos DMV por estado, reglas Smog o códigos OBD-II",
+        "x-openai-isConsequential": false,
+        "parameters": [
+          {
+            "name": "tool",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["vin", "dmv", "smog", "obd2"]
+            },
+            "description": "Herramienta a consultar: vin, dmv, smog u obd2."
+          },
+          {
+            "name": "vin",
+            "in": "query",
+            "schema": { "type": "string" },
+            "description": "VIN de 17 dígitos (cuando tool=vin)."
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "schema": { "type": "string" },
+            "description": "Código de 2 letras del estado (TX, CA, FL...)."
+          },
+          {
+            "name": "price",
+            "in": "query",
+            "schema": { "type": "number" },
+            "description": "Precio del carro en USD (cuando tool=dmv)."
+          },
+          {
+            "name": "year",
+            "in": "query",
+            "schema": { "type": "integer" },
+            "description": "Año modelo (cuando tool=smog)."
+          },
+          {
+            "name": "ev",
+            "in": "query",
+            "schema": { "type": "boolean" },
+            "description": "Opcional. true si es vehículo 100% eléctrico (tool=dmv o smog)."
+          },
+          {
+            "name": "code",
+            "in": "query",
+            "schema": { "type": "string" },
+            "description": "Código Check Engine OBD-II ej. P0420 (cuando tool=obd2)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado estructurado en JSON con enlace directo a AutoClaro US.",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

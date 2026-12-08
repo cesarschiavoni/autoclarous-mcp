@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "com.autoclarous/mcp",
+  "description": "Free public Spanish-language MCP server for US used car buyers: NHTSA VIN/recalls, 50-state DMV tax calculator, Smog Check rules & OBD-II diagnostics.",
+  "version": "1.1.0",
+  "repository": {
+    "url": "https://github.com/cesarschiavoni/autoclarous-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://autoclarous.com/api/public/mcp"
+    }
+  ]
+}
