@@ -10,7 +10,7 @@ Free, no-auth **Model Context Protocol (MCP)** remote server and **OpenAPI 3.1**
 
 ---
 
-## Available MCP Tools (4)
+## Available MCP Tools (7)
 
 | Tool | Description | Web Resource |
 | :--- | :--- | :--- |
@@ -18,6 +18,9 @@ Free, no-auth **Model Context Protocol (MCP)** remote server and **OpenAPI 3.1**
 | `calcular_dmv_estado` | Estimates Sales Tax, title/registration fees, and Smog Check costs across all 50 US states + DC. | [50-State DMV Calculator](https://autoclarous.com/es/calculadoras/dmv) |
 | `verificar_reglas_smog_estado` | Checks general state Smog Check / emissions requirements by state, model year, and EV status. | [DMV & Smog Open Data](https://autoclarous.com/es/datos) |
 | `consultar_codigo_obd2` | Spanish diagnostics, US repair cost ranges (USD), and Smog Check pass/fail verdict for top 40 OBD-II Check Engine codes (`P0420`, `P0300`, `P0171`, etc.). | [OBD-II Code Catalog](https://autoclarous.com/es/codigos-check-engine) |
+| `solicitar_cotizacion_seguro_es` | Captures a Spanish auto insurance quote request directly from chat (`readOnlyHint: false`). | [Seguros en Español](https://autoclarous.com/es/seguros) |
+| `consultar_transmision_y_talleres` | Diagnoses CVT/DSG/automatic transmission symptoms & US repair cost ranges (`readOnlyHint: true`). | [Transmisiones](https://autoclarous.com/es/transmisiones) |
+| `solicitar_diagnostico_transmision` | Submits a Spanish transmission diagnostic request from chat (`readOnlyHint: false`). | [Transmisiones](https://autoclarous.com/es/transmisiones) |
 
 ---
 
