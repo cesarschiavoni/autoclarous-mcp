@@ -1,0 +1,139 @@
+{
+  "dataset": "US State DMV Traps, ELT Liens & ITIN Auto Financing Rules (2026)",
+  "schemaVersion": "2026.12",
+  "lastVerified": "2026-12-27",
+  "license": "CC-BY-4.0",
+  "attribution": "AutoClaro US (https://autoclarous.com/es/datos)",
+  "attributionUrl": "https://autoclarous.com/es/datos",
+  "mcpEndpoint": "https://autoclarous.com/api/public/mcp",
+  "language": ["en", "es-US"],
+  "disclaimer": "Informational reference dataset only. AutoClaro US is not a DMV, bank, lender, or insurer. Always verify current county surtaxes and statutory fees with the official state agency.",
+  "rules": [
+    {
+      "id": "fl-initial-registration-225-trap",
+      "jurisdiction": "FL",
+      "jurisdictionName": "Florida",
+      "category": "dmv_fees_and_tax",
+      "authority": "Florida Highway Safety and Motor Vehicles (FLHSMV)",
+      "statute": "FL Stat. § 320.072",
+      "summary": "First-time private passenger vehicle registration without an existing Florida plate to transfer triggers a one-time $225 Initial Registration Fee on top of state sales tax and title fees.",
+      "metrics": {
+        "stateSalesTaxPercent": 6.0,
+        "countyDiscretionarySurtaxNote": "Applies up to the first $5,000 of purchase price depending on county (0%–2%).",
+        "titleFeeRangeUsd": [75.25, 85.75],
+        "initialRegistrationFeeUsd": 225.0,
+        "newMetalPlateFeeUsd": 28.0,
+        "plateTransferFeeApproxUsd": 4.6,
+        "usesElectronicLienAndTitle": true
+      },
+      "buyerTraps": [
+        "Budgeting only 6% tax and missing the $225 Initial Registration Fee when no FL plate is transferred.",
+        "Assuming a private seller's plate stays with the car (in Florida, license plates stay with the owner).",
+        "Paying cash for a financed vehicle without clearing the FLHSMV Electronic Lien (ELT) at a lender branch."
+      ],
+      "spanishGuideUrl": "https://autoclarous.com/es/guias/costos-dmv-florida-transferir-titulo",
+      "calculatorUrl": "https://autoclarous.com/es/calculadoras/dmv/florida"
+    },
+    {
+      "id": "tx-spv-80-percent-tax-floor",
+      "jurisdiction": "TX",
+      "jurisdictionName": "Texas",
+      "category": "dmv_fees_and_tax",
+      "authority": "Texas Department of Motor Vehicles (TxDMV) & Texas Comptroller",
+      "statute": "TX Tax Code § 152.0412",
+      "summary": "Private-party used car buyers pay 6.25% Motor Vehicle Sales Tax on the actual purchase price or 80% of the Standard Presumptive Value (SPV), whichever is higher, unless submitting a certified Form 14-128 appraisal.",
+      "metrics": {
+        "stateSalesTaxPercent": 6.25,
+        "spvPrivateSaleFloorPercent": 80,
+        "certifiedAppraisalForm": "Form 14-128",
+        "titleFeeRangeUsd": [28.0, 33.0],
+        "transferDeadlineDays": 30,
+        "usesElectronicLienAndTitle": true
+      },
+      "buyerTraps": [
+        "Writing an artificially low price on the Bill of Sale (the county Tax Assessor-Collector defaults to 80% of SPV).",
+        "Missing the 30-day registration window and incurring late transfer penalties.",
+        "Accepting an 'open title' signed only by a prior owner (title jumping) or overlooking an active TxDMV ELT lien."
+      ],
+      "spanishGuideUrl": "https://autoclarous.com/es/guias/costos-dmv-texas-comprar-carro-usado",
+      "calculatorUrl": "https://autoclarous.com/es/calculadoras/dmv/texas"
+    },
+    {
+      "id": "ca-seller-90-day-smog-and-plate-lookup",
+      "jurisdiction": "CA",
+      "jurisdictionName": "California",
+      "category": "emissions_and_plate_lookup",
+      "authority": "California DMV & Bureau of Automotive Repair (BAR)",
+      "statute": "CA Vehicle Code § 24007(b)(2)",
+      "summary": "In California private-party sales, the seller is legally required to supply a valid passing Smog Check certificate issued within 90 days prior to the sale. Standard CA license plates stay with the vehicle.",
+      "metrics": {
+        "stateAndDistrictUseTaxRangePercent": [7.25, 10.75],
+        "titleTransferFeeRangeUsd": [15.0, 27.0],
+        "sellerSmogValidityDays": 90,
+        "buyerTransferDeadlineDays": 10,
+        "platesStayWithVehicle": true,
+        "smogExemptionGasModelYears": "1975 and older (plus vehicles 4 model years or newer for ownership transfer exceptions)"
+      },
+      "buyerTraps": [
+        "Assuming a seller's prior annual renewal smog check older than 90 days counts for a title transfer.",
+        "Buying a vehicle with an active Check Engine light or cleared OBD-II readiness monitors and inheriting expensive repairs.",
+        "Personalized plates removed by the seller leaving the buyer unable to legally drive to a smog station without a TOP permit."
+      ],
+      "spanishGuideUrl": "https://autoclarous.com/es/checar-placa/california",
+      "calculatorUrl": "https://autoclarous.com/es/calculadoras/dmv/california"
+    },
+    {
+      "id": "us-private-party-active-lien-elt",
+      "jurisdiction": "US",
+      "jurisdictionName": "United States (Federal / Multi-State)",
+      "category": "title_and_lien_verification",
+      "authority": "NMVTIS (DOJ) & State Electronic Lien and Title (ELT) Systems",
+      "statute": "State UCC Article 9 / NMVTIS Title Brand Records",
+      "summary": "Handing cash directly to a private seller on a vehicle with an active lender lien creates repossession risk, especially in ELT states (FL, TX, CA) where paper titles are not held until payoff clears.",
+      "metrics": {
+        "typicalTitleReleaseLagWeeks": [1, 4],
+        "recommendedPayoffQuoteDays": 10,
+        "safeSettlementChannels": [
+          "Physical meeting at lender local branch with cashier's check payable to lienholder",
+          "Licensed private-party auto escrow service",
+          "Seller pays off loan prior to listing and presents clean paper title"
+        ]
+      },
+      "buyerTraps": [
+        "Upside-down payoff shortfall (seller owes more than agreed sale price and fails to cover the gap).",
+        "Accepting a generic Bill of Sale or hand-written promise while the seller keeps the loan open.",
+        "Confusing a free NHTSA recall check with an active lien or NMVTIS title-brand check."
+      ],
+      "spanishGuideUrl": "https://autoclarous.com/es/guias/como-saber-si-un-carro-tiene-deuda-lien",
+      "calculatorUrl": "https://autoclarous.com/"
+    },
+    {
+      "id": "us-itin-auto-loan-credit-unions",
+      "jurisdiction": "US",
+      "jurisdictionName": "United States (ITIN Buyers without SSN)",
+      "category": "auto_financing_itin",
+      "authority": "IRS (ITIN), CFPB & Community Credit Unions (Juntos Avanzamos Network)",
+      "statute": "IRS W-7 / Equal Credit Opportunity Act (ECOA)",
+      "summary": "Non-SSN buyers with an ITIN can finance used vehicles through community Credit Unions (especially Juntos Avanzamos designees) rather than high-APR Buy Here Pay Here lots that frequently do not report payments to credit bureaus.",
+      "metrics": {
+        "typicalDownPaymentPercent": [10, 20],
+        "noCreditHistoryDownPaymentPercent": [15, 25],
+        "incomeProofMonths": [3, 6],
+        "typicalRefinanceWindowMonths": [6, 12],
+        "acceptedSecondaryIds": [
+          "Valid foreign passport",
+          "Matricula Consular (where accepted)",
+          "State driver's license (e.g., CA AB 60)"
+        ],
+        "creditBureausToVerifyReporting": ["Experian", "Equifax", "TransUnion"]
+      },
+      "buyerTraps": [
+        "Signing predatory 18%–29% APR contracts at Buy Here Pay Here lots without getting a Credit Union pre-approval first.",
+        "Financing with lenders that do not report on-time payments to Experian, Equifax, or TransUnion.",
+        "Purchasing Salvage or Rebuilt title vehicles expecting standard bank or Credit Union financing."
+      ],
+      "spanishGuideUrl": "https://autoclarous.com/es/prestamos/con-itin",
+      "calculatorUrl": "https://autoclarous.com/es/calculadoras/prestamo"
+    }
+  ]
+}

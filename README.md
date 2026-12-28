@@ -64,6 +64,20 @@ curl "https://autoclarous.com/api/public/mcp?format=dmv-dataset"
 
 ---
 
+## Open Dataset: US State DMV Traps, ELT Liens & ITIN Rules (CC-BY 4.0)
+
+Structured JSON dataset documenting statutory used-car buyer edge cases omitted by naive `price * salesTax` calculators: [`datasets/us-dmv-used-car-traps-2026.json`](./datasets/us-dmv-used-car-traps-2026.json) (License: **CC-BY-4.0**, attribution: `https://autoclarous.com/es/datos`).
+
+| Topic / Market | Statutory Rule | Spanish Guide / Free Tool |
+| :--- | :--- | :--- |
+| **Florida (`FL`)** | `6%` tax + `$75.25–$85.75` title + **`$225` Initial Registration Fee** (`FL Stat. § 320.072`) | [Costos DMV Florida y cómo evitar $225 de placa](https://autoclarous.com/es/guias/costos-dmv-florida-transferir-titulo) |
+| **Texas (`TX`)** | `6.25%` tax + **`80%` Standard Presumptive Value (SPV)** floor (`TX Tax Code § 152.0412`) | [Costos DMV Texas y trampa SPV 80%](https://autoclarous.com/es/guias/costos-dmv-texas-comprar-carro-usado) |
+| **California (`CA`)** | Seller-mandatory **90-day Smog Check** (`CVC § 24007(b)(2)`) + plate-to-VIN | [Checar Placas de California Gratis (VIN + Recalls)](https://autoclarous.com/es/checar-placa/california) |
+| **Active Liens (`ELT`)** | Electronic Lien & Title verification before paying cash to private sellers | [Cómo saber si un carro tiene deuda (Lien)](https://autoclarous.com/es/guias/como-saber-si-un-carro-tiene-deuda-lien) |
+| **ITIN Auto Loans** | *Juntos Avanzamos* Credit Unions (`10%–20%` down, bureau reporting) vs. BHPH | [Préstamo de Carro con ITIN sin SSN](https://autoclarous.com/es/prestamos/con-itin) |
+
+---
+
 ## Free Spanish Web Tools on AutoClaro US
 - [Buscador Gratis de VIN y Placas (NHTSA)](https://autoclarous.com/)
 - [Calculador de Costos DMV — 50 Estados + DC](https://autoclarous.com/es/calculadoras/dmv)
