@@ -68,6 +68,8 @@ curl "https://autoclarous.com/api/public/mcp?format=dmv-dataset"
 
 Structured JSON dataset documenting statutory used-car buyer edge cases omitted by naive `price * salesTax` calculators: [`datasets/us-dmv-used-car-traps-2026.json`](./datasets/us-dmv-used-car-traps-2026.json) (License: **CC-BY-4.0**, attribution: `https://autoclarous.com/es/datos`).
 
+**Flagship 2026 Benchmark Study (CC-BY 4.0):** [Índice 2026: Costo Real de Comprar un Carro Usado de $15,000 en los 50 Estados + DC](https://autoclarous.com/es/estudios/costo-real-carro-usado-50-estados-2026) · [Live JSON API](https://autoclarous.com/api/public/study-dmv-2026) (`CA #1: +$1,718` vs. `AK #51: +$115`, `$1,603` spread, avg `+$915`).
+
 | Topic / Market | Statutory Rule | Spanish Guide / Free Tool |
 | :--- | :--- | :--- |
 | **Florida (`FL`)** | `6%` tax + `$75.25–$85.75` title + **`$225` Initial Registration Fee** (`FL Stat. § 320.072`) | [Costos DMV Florida y cómo evitar $225 de placa](https://autoclarous.com/es/guias/costos-dmv-florida-transferir-titulo) |
